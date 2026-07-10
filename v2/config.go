@@ -7,5 +7,10 @@ type Config struct {
 
 	ColumnTag string
 
-	PosHandler      PositionHandler
+	// IncludeTableRegex limits subscribed binlog tables, e.g. ^crm_db\\..*$
+	IncludeTableRegex []string
+	// ExcludeTableRegex excludes tables after include matching.
+	ExcludeTableRegex []string
+
+	PosHandler PositionHandler
 }
