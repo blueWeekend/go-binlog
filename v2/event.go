@@ -119,6 +119,12 @@ func NewBinlogLister(config *Config) (*BinlogHandler, error) {
 	cfg.User = config.User
 	cfg.Password = config.Password
 	cfg.Dump.ExecutionPath = ""
+	if len(config.IncludeTableRegex) > 0 {
+		cfg.IncludeTableRegex = config.IncludeTableRegex
+	}
+	if len(config.ExcludeTableRegex) > 0 {
+		cfg.ExcludeTableRegex = config.ExcludeTableRegex
+	}
 	c, err := canal.NewCanal(cfg)
 	if err != nil {
 		return nil, err
