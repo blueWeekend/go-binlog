@@ -11,6 +11,7 @@ type Config struct {
 	IncludeTableRegex []string
 	// ExcludeTableRegex excludes tables after include matching.
 	ExcludeTableRegex []string
+	ServerId          uint32
 
 	PosHandler PositionHandler
 }
