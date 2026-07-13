@@ -125,6 +125,9 @@ func NewBinlogLister(config *Config) (*BinlogHandler, error) {
 	if len(config.ExcludeTableRegex) > 0 {
 		cfg.ExcludeTableRegex = config.ExcludeTableRegex
 	}
+	if config.ServerId > 0 {
+		cfg.ServerID = config.ServerId
+	}
 	c, err := canal.NewCanal(cfg)
 	if err != nil {
 		return nil, err
